@@ -1,0 +1,52 @@
+Arguments: 
+  /home/christian/.nvm/versions/node/v16.16.0/bin/node /home/christian/.nvm/versions/node/v16.16.0/bin/yarn start
+
+PATH: 
+  /home/christian/.pyenv/shims:/home/christian/.pyenv/bin:/home/christian/bin:/home/christian/.local/bin:/home/christian/.bun/bin:/home/christian/.pyenv/bin:/home/christian/.nvm/versions/node/v16.16.0/bin:/home/christian/bin:/home/christian/.local/bin:/home/christian/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/usr/local/go/bin:/home/christian/go/bin:/usr/local/go/bin:/home/christian/go/bin
+
+Yarn version: 
+  1.22.19
+
+Node version: 
+  16.16.0
+
+Platform: 
+  linux x64
+
+Trace: 
+  SyntaxError: /home/christian/work/prepaeiffel/the-cathedral-server/package.json: Unexpected token } in JSON at position 183
+      at JSON.parse (<anonymous>)
+      at /home/christian/.nvm/versions/node/v16.16.0/lib/node_modules/yarn/lib/cli.js:1629:59
+      at Generator.next (<anonymous>)
+      at step (/home/christian/.nvm/versions/node/v16.16.0/lib/node_modules/yarn/lib/cli.js:310:30)
+      at /home/christian/.nvm/versions/node/v16.16.0/lib/node_modules/yarn/lib/cli.js:321:13
+
+npm manifest: 
+  {
+    "name": "the-cathedral-server",
+    "version": "1.0.0",
+    "description": "a micro-service to receive feedback",
+    "main": "index.js",
+    "scripts": {
+      "start": "node index.js",
+    },
+    "repository": {
+      "type": "git",
+      "url": "git+ssh://git@github.com/Prepa-Eiffel-x-Grupo-Mind/server.git"
+    },
+    "author": "Christian Camacho",
+    "license": "ISC",
+    "bugs": {
+      "url": "https://github.com/Prepa-Eiffel-x-Grupo-Mind/server/issues"
+    },
+    "homepage": "https://github.com/Prepa-Eiffel-x-Grupo-Mind/server#readme",
+    "dependencies": {
+      "express": "^4.18.2"
+    }
+  }
+
+yarn manifest: 
+  No manifest
+
+Lockfile: 
+  No lockfile
