@@ -1,4 +1,7 @@
 const express = require("express");
-const server = express();
 
-server.listen(5000);
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+require("./bootstrap.js")(app);
