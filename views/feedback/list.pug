@@ -1,0 +1,17 @@
+html
+    head 
+        link(rel="stylesheet" type="text/css" href="/static/css/feedback-list.css")
+    body
+        h1 Feedback
+        .actions
+            a(href="/feedback?p="+pagination.prev)="<"
+            p="page: " + pagination.page
+            a(href="/feedback?p="+pagination.next)=">"
+        ul.feedback
+            each feedback in list
+                li
+                    div.date
+                        p=feedback.createdAt
+                    a.contact(href="mailto:"+feedback.email)=feedback.name
+                    div.message
+                        p=feedback.message
