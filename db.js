@@ -8,9 +8,6 @@ export class DBSingleton {
   }
 
   constructor() {
-    this.db = new Sequelize({
-      dialect: "sqlite",
-      storage: "./db.sqlite",
-    });
+    this.db = new Sequelize(process.env.POSTGRES_URI);
   }
 }
