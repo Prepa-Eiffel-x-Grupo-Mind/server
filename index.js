@@ -1,14 +1,14 @@
 const express = require("express");
 const FeedbackValidator = require("./feedback/feedback-validator.js");
+const FeedbackModel = require("./feedback/feedback-model.js");
 const { validate } = require("./common/validate.js");
 const preprocessErrors = require("./common/preprocess-errors.js");
-require("dotenv").config();
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.post("/feedback", (req, res) => {
+app.post("/feedback", async (req, res) => {
   console.log(req.body);
   const error = validate(req.body, FeedbackValidator);
   if (error) {
@@ -17,7 +17,15 @@ app.post("/feedback", (req, res) => {
       errors: preprocessErrors(error.failures()),
     });
   }
-  res.status(200).json({});
+  const feedback = await FeedbackModel.create({
+    fullName: req.body.name,
+    email: req.body.email,
+    message: req.body.message,
+  });
+  res.status(200).json({
+    message: "feedback created successfully",
+    feedback,
+  });
 });
 
 require("./bootstrap.js")(app);
