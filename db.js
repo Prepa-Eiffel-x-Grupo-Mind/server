@@ -1,4 +1,5 @@
 const { Sequelize } = require("sequelize");
+const pg = require("pg");
 require("dotenv").config();
 
 class DBSingleton {
@@ -9,7 +10,9 @@ class DBSingleton {
   }
 
   constructor() {
-    this.db = new Sequelize(process.env.POSTGRES_URI);
+    this.db = new Sequelize(process.env.POSTGRES_URI, {
+      dialectModule: pg,
+    });
   }
 
   auth() {

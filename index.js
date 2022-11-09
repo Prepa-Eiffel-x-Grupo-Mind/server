@@ -8,7 +8,7 @@ const preprocessErrors = require("./common/preprocess-errors.js");
 const app = express();
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
-app.use("/static", express.static("public"));
+app.use("/static", express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

@@ -6,7 +6,6 @@
             "use": "@vercel/node"
         }
     ],
-    "installCommand": "yarn -f",
     "routes": [
         {
             "src": "/(.*)",
