@@ -24,14 +24,13 @@ const allowCors = (fn) => async (req, res) => {
 };
 
 const app = express();
-app.use(allowCors());
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 app.use("/static", express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.post("/feedback", async (req, res) => {
+app.post("/feedback", allowCors(async (req, res) => {
   console.log(req.body);
   const error = validate(req.body, FeedbackValidator);
   if (error) {
@@ -49,9 +48,9 @@ app.post("/feedback", async (req, res) => {
     message: "feedback created successfully",
     feedback,
   });
-});
+}));
 
-app.get("/feedback", async (req, res) => {
+app.get("/feedback", allowCors(async (req, res) => {
   const { p, l } = req.query;
   console.log({ p, l });
   const page = Number(p || 1);
@@ -90,6 +89,6 @@ app.get("/feedback", async (req, res) => {
       page,
     },
   });
-});
+}));
 
 require("./bootstrap.js")(app);
