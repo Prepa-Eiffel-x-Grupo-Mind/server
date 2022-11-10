@@ -1,13 +1,30 @@
 const express = require("express");
-const cors = require("cors");
 const path = require("path");
 const FeedbackValidator = require("./feedback/feedback-validator.js");
 const FeedbackModel = require("./feedback/feedback-model.js");
 const { validate } = require("./common/validate.js");
 const preprocessErrors = require("./common/preprocess-errors.js");
 
+const allowCors = (fn) => async (req, res) => {
+  res.setHeader("Access-Control-Allow-Credentials", true);
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET,POST"
+  );
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
+  );
+  if (req.method === "OPTIONS") {
+    res.status(200).end();
+    return;
+  }
+  return await fn(req, res);
+};
+
 const app = express();
-app.use(cors())
+app.use(allowCors());
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 app.use("/static", express.static(path.join(__dirname, "public")));
