@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const path = require("path");
 const FeedbackValidator = require("./feedback/feedback-validator.js");
 const FeedbackModel = require("./feedback/feedback-model.js");
@@ -6,6 +7,7 @@ const { validate } = require("./common/validate.js");
 const preprocessErrors = require("./common/preprocess-errors.js");
 
 const app = express();
+app.use(cors())
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 app.use("/static", express.static(path.join(__dirname, "public")));
